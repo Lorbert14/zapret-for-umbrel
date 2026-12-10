@@ -23,8 +23,8 @@ Then install **Zapret for Umbrel** from it.
 
 - Server: this Umbrel's LAN IP address
 - Port: `8388` (TCP and UDP)
-- Method: `chacha20-ietf-poly1305`
-- Password: shown by Umbrel as the app password (it is generated per install)
+- Method: `chacha20-ietf-poly1305` (must match exactly)
+- Password: shown on the app's status page with a Copy button (it is a generated hex string; paste it whole)
 
 Only Shadowsocks is published to the LAN. The SOCKS5 listener inside the
 container is intentionally not exposed because it has no authentication. Do not

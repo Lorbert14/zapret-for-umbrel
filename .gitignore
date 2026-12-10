@@ -6,3 +6,4 @@ Thumbs.db
 # Local rendered/runtime files
 **/config
 !**/config.template
+zapretforum-zapret/index.html

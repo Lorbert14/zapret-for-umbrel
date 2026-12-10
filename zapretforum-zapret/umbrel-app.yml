@@ -5,7 +5,7 @@ storage:
 name: Zapret for Umbrel
 tagline: zapret2 DPI bypass with a Shadowsocks proxy for your home network
 category: Networking
-version: "1.0.2"
+version: "1.0.3"
 port: 8390
 icon: https://raw.githubusercontent.com/Lorbert14/zapret-for-umbrel/main/zapretforum-zapret/icon.svg
 description: >-

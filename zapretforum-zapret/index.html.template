@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Zapret for Umbrel</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 640px; margin: 2em auto; padding: 0 1em; line-height: 1.6; }
+    code { background: #f2f2f2; padding: 2px 6px; border-radius: 4px; }
+    .pw { font-family: ui-monospace, monospace; background: #0f172a; color: #e2e8f0; padding: 12px; border-radius: 8px; word-break: break-all; user-select: all; }
+    button { margin-top: 8px; padding: 8px 14px; border: 0; border-radius: 6px; background: #38bdf8; cursor: pointer; }
+    .warn { color: #b91c1c; }
+  </style>
+</head>
+<body>
+  <h1>Zapret for Umbrel</h1>
+  <p>Connect any device on your local Wi-Fi/LAN through Shadowsocks:</p>
+  <ul>
+    <li>Server: this Umbrel's LAN IP address</li>
+    <li>Port: <code>8388</code> (TCP and UDP)</li>
+    <li>Method/cipher: <code>chacha20-ietf-poly1305</code> (must match exactly)</li>
+  </ul>
+  <p>Password (paste the whole value, no spaces or newlines):</p>
+  <div class="pw" id="pw">${APP_PASSWORD}</div>
+  <button onclick="navigator.clipboard.writeText(document.getElementById('pw').textContent.trim())">Copy</button>
+  <p class="warn">Do not forward port 8388 to the internet. SOCKS5 inside the container is not exposed.</p>
+</body>
+</html>
