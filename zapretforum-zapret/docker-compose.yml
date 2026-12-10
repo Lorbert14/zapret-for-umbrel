@@ -1,0 +1,54 @@
+services:
+
+  app_proxy:
+    environment:
+      # Format: <app-id>_<service-name>_1
+      APP_HOST: zapretforum-zapret_web_1
+      APP_PORT: 80
+
+  web:
+    # nginx 1.27-alpine, multi-arch index (amd64, arm64, ...)
+    image: nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10
+    init: true
+    restart: on-failure
+    volumes:
+      - ${APP_DATA_DIR}/data/web:/usr/share/nginx/html:ro
+
+  zapret:
+    # zapret2 v1.0.8 + Shadowsocks server/client + SOCKS5 local, multi-arch index (amd64, arm64)
+    image: vernette/ss-zapret2:v1.0.2@sha256:ba158180f27cd71a291ee521c291490374fd3fcf2f81eb1434ddfb19d35de45b
+    init: true
+    restart: on-failure
+    # NET_ADMIN lets nfqws2 install iptables/NFQUEUE rules inside THIS container's
+    # network namespace only. The host and other apps are not touched.
+    cap_add:
+      - NET_ADMIN
+    environment:
+      SS_PORT: 8388
+      SS_PASSWORD: ${APP_PASSWORD}
+      SS_ENCRYPT_METHOD: chacha20-ietf-poly1305
+      SS_TIMEOUT: 300
+      SOCKS_PORT: 1080
+      SS_VERBOSE: 0
+      # blobs.lua looks for *.bin in $EXEDIR/bin
+      EXEDIR: /opt/zapret2
+    ports:
+      # Shadowsocks only, protected by password. SOCKS5 stays internal (no auth on it).
+      - "8388:8388/tcp"
+      - "8388:8388/udp"
+    volumes:
+      - ${APP_DATA_DIR}/config:/opt/zapret2/config
+      - ${APP_DATA_DIR}/data/lua:/opt/zapret2/lua
+      - ${APP_DATA_DIR}/data/bin:/opt/zapret2/bin
+      - ${APP_DATA_DIR}/data/lists:/opt/zapret2/lists
+    healthcheck:
+      test: ["CMD-SHELL", "nc -z localhost 8388 && nc -z localhost 1080 || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 5s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

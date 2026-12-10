@@ -1,0 +1,35 @@
+manifestVersion: 1
+id: zapretforum-zapret
+storage:
+  dataRoot: data
+name: Zapret for Umbrel
+tagline: zapret2 DPI bypass with a Shadowsocks proxy for your home network
+category: Networking
+version: "1.0.2"
+port: 8390
+icon: https://raw.githubusercontent.com/Lorbert14/zapret-for-umbrel/main/zapretforum-zapret/icon.svg
+description: >-
+  Runs zapret2 (DPI bypass) with a Flowseal/zapret-discord-youtube strategy and a
+  Shadowsocks proxy that any device on your local Wi-Fi/LAN can use.
+
+
+  Setup: open this app, copy the Shadowsocks password shown by Umbrel, then add a
+  Shadowsocks server in your client pointing at this Umbrel's LAN IP, port 8388,
+  method chacha20-ietf-poly1305.
+
+
+  Only Shadowsocks is published. SOCKS5 inside the container is not exposed. Do not
+  forward port 8388 to the internet.
+releaseNotes: ""
+developer: zapret2 by bol-van, packaged for Umbrel
+website: https://github.com/bol-van/zapret2
+repo: https://github.com/Lorbert14/zapret-for-umbrel
+support: https://github.com/Lorbert14/zapret-for-umbrel/issues
+dependencies: []
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+deterministicPassword: true
+submitter: Lorbert14
+submission: https://github.com/Lorbert14/zapret-for-umbrel
