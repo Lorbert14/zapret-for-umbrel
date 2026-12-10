@@ -1,0 +1,8 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+
+# Local rendered/runtime files
+**/config
+!**/config.template
